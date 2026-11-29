@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 test('Verify playwright locators', async ({ page }) => {
-  await page.goto('http://127.0.0.1:5500/tests/Pratice.html');
+  await page.goto(pathToFileURL(path.resolve(__dirname, 'Pratice.html')).href);
 
   // getByRole()
   await expect(
