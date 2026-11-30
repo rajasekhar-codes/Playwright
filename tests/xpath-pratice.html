@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XPath Practice Lab</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; color: #222; }
+    body { max-width: 900px; margin: 30px auto; padding: 0 20px; line-height: 1.5; }
+    header, section, footer { margin-bottom: 24px; padding: 18px; border: 1px solid #ccc; border-radius: 8px; }
+    nav ul, .product-list { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; padding: 0; }
+    .product-card { margin: 12px 0; padding: 14px; border: 1px solid #ddd; border-radius: 6px; }
+    label { display: block; margin-top: 12px; }
+    input, select, textarea, button { margin-top: 5px; padding: 8px; }
+    fieldset { margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px; border: 1px solid #bbb; text-align: left; }
+    #form-status, #click-status { color: darkgreen; font-weight: bold; }
+    .price { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <div class="brand">
+      <a href="#home" title="Home page link"><span>XPath Practice Store</span></a>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#orders">Orders</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="home" aria-labelledby="page-title">
+      <h1 id="page-title">XPath Practice Lab</h1>
+      <p class="intro">Practice locating elements by text, attributes, relationships, and position.</p>
+      <button id="counter-button" type="button" data-testid="counter-button">
+        Click count: <span id="click-count">0</span>
+      </button>
+      <p id="click-status" role="status">Button has not been clicked.</p>
+      <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='90'%3E%3Crect width='160' height='90' fill='%23dce8f5'/%3E%3Ctext x='80' y='50' text-anchor='middle' font-size='14' fill='%23222'%3EDemo image%3C/text%3E%3C/svg%3E"
+        alt="Blue demo product image"
+        title="Product image">
+    </section>
+
+    <section id="products" aria-labelledby="products-heading">
+      <h2 id="products-heading">Products</h2>
+      <article class="product-card" data-product-id="p-101">
+        <h3>Wireless Headphones</h3>
+        <p>Comfortable headphones for everyday use.</p>
+        <p>Price: <span class="price">₹2,499</span></p>
+        <a href="#headphones" class="details-link">View details</a>
+        <button type="button" class="add-to-cart">Add to cart</button>
+      </article>
+      <article class="product-card" data-product-id="p-102">
+        <h3>Mechanical Keyboard</h3>
+        <p>Keyboard with tactile mechanical keys.</p>
+        <p>Price: <span class="price">₹4,999</span></p>
+        <a href="#keyboard" class="details-link">View details</a>
+        <button type="button" class="add-to-cart">Add to cart</button>
+      </article>
+      <article class="product-card" data-product-id="p-103">
+        <h3>Smart Watch</h3>
+        <p>Track your activity and notifications.</p>
+        <p>Price: <span class="price">₹3,799</span></p>
+        <a href="#watch" class="details-link">View details</a>
+        <button type="button" class="add-to-cart">Add to cart</button>
+      </article>
+    </section>
+
+    <section id="profile" aria-labelledby="profile-heading">
+      <h2 id="profile-heading">Create a Profile</h2>
+      <form id="profile-form">
+        <div class="form-row">
+          <label for="full-name">Full Name</label>
+          <input id="full-name" name="fullName" type="text" placeholder="Enter your full name" data-testid="full-name-input">
+        </div>
+        <div class="form-row">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com">
+        </div>
+        <div class="form-row">
+          <label for="country">Country</label>
+          <select id="country" name="country">
+            <option value="">Choose a country</option>
+            <option value="in">India</option>
+            <option value="us">United States</option>
+            <option value="uk">United Kingdom</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Preferred contact method</legend>
+          <label><input type="radio" name="contact-method" value="email"> Email</label>
+          <label><input type="radio" name="contact-method" value="phone"> Phone</label>
+        </fieldset>
+        <label for="newsletter">
+          <input id="newsletter" type="checkbox" name="newsletter">
+          Subscribe to the newsletter
+        </label>
+        <label for="comments">Comments</label>
+        <textarea id="comments" name="comments" rows="3" placeholder="Write your comments"></textarea>
+        <div><button type="submit" title="Submit profile form">Submit Profile</button></div>
+        <p id="form-status" role="status">No profile submitted yet.</p>
+      </form>
+    </section>
+
+    <section id="lists" aria-labelledby="lists-heading">
+      <h2 id="lists-heading">Lists</h2>
+      <h3>Unordered list</h3>
+      <ul class="product-list">
+        <li>Headphones</li>
+        <li>Keyboard</li>
+        <li>Smart Watch</li>
+      </ul>
+      <h3>Ordered steps</h3>
+      <ol id="steps-list">
+        <li>Choose a product</li>
+        <li>Add it to the cart</li>
+        <li>Complete checkout</li>
+      </ol>
+    </section>
+
+    <section id="orders" aria-labelledby="orders-heading">
+      <h2 id="orders-heading">Order History</h2>
+      <table id="orders-table">
+        <caption>Recent orders</caption>
+        <thead>
+          <tr><th scope="col">Order ID</th><th scope="col">Product</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ORD-1001</td><td>Wireless Headphones</td><td>Delivered</td></tr>
+          <tr><td>ORD-1002</td><td>Mechanical Keyboard</td><td>Processing</td></tr>
+          <tr><td>ORD-1003</td><td>Smart Watch</td><td>Cancelled</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="help">
+      <h2>Help</h2>
+      <details>
+        <summary>Shipping information</summary>
+        <p>Standard delivery usually takes three to five business days.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <p>XPath Practice Store</p>
+    <a href="#site-header">Back to top</a>
+  </footer>
+
+  <script>
+    let count = 0;
+    document.getElementById("counter-button").addEventListener("click", () => {
+      count++;
+      document.getElementById("click-count").textContent = count;
+      document.getElementById("click-status").textContent = `Button clicked ${count} time(s).`;
+    });
+
+    document.getElementById("profile-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("full-name").value.trim();
+      document.getElementById("form-status").textContent =
+        name ? `Profile submitted for ${name}.` : "Please enter your name.";
+    });
+  </script>
+</body>
+</html>
+
