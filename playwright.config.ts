@@ -14,6 +14,13 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
+
+//To change the timeout globally for all tests (default is 30000 ms/30 secs) - by pavan
+//timeout: 60000,
+
+//To apply a longer wait for all expect conditions (default is 5000 ms / 5 secs) - by pavan
+//expect: { timeout: 10000 },
+
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
@@ -25,13 +32,20 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+
+    //screenshot:"only-on-failure",  // capture screen schot Raja sekhar
+    //video:'retain-on-failure',
+    trace:'off',
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
     
+
+
+
     testIdAttribute: 'data-pw',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    //trace: 'on-first-retry',
   },
 
   /* Configure projects for major browsers */

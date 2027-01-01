@@ -2,9 +2,14 @@ import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-test('Verify playwright locators', async ({ page }) => {
+test('Verify playwright locators', async ({ page, context }, testInfo) => {
   await page.goto(pathToFileURL(path.resolve(__dirname, 'Pratice.html')).href);
 
+  await context.tracing.start({
+    screenshots : true,
+    snapshots : true
+
+  });
   // getByRole()
   await expect(
     page.getByRole('heading', {
@@ -69,4 +74,6 @@ await expect(
   await expect(
     page.locator('//button[@id="xpath-example"]')
   ).toBeVisible();
+
+  await context.tracing.stop({ path: testInfo.outputPath('trace.zip') });
 });

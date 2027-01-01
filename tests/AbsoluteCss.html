@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Selector Practice Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #dce3ee;
+      --panel: #fff;
+      --canvas: #f3f6fb;
+      --blue: #315eea;
+      --blue-soft: #eaf0ff;
+      --green: #18794e;
+      --red: #b42318;
+      --shadow: 0 10px 30px rgba(28, 43, 74, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    code, kbd, input, button { font: inherit; }
+
+    code {
+      padding: .12rem .38rem;
+      border-radius: 5px;
+      background: #eef1f6;
+      color: #24324c;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .92em;
+    }
+
+    header {
+      padding: 40px max(24px, calc((100vw - 1180px) / 2)) 30px;
+      background: #142449;
+      color: white;
+    }
+
+    header .eyebrow {
+      color: #aebfff;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 12px 0 0;
+      color: #d5def6;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 36px));
+      margin: 26px auto 60px;
+    }
+
+    .intro, .panel, .exercise, .demo-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro {
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .intro strong { color: #142449; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(330px, .82fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel { padding: 20px; }
+
+    .panel h2 {
+      margin: 0 0 5px;
+      font-size: 1.18rem;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: .91rem;
+      margin: 0 0 16px;
+    }
+
+    .toolbar { display: flex; gap: 9px; }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid #b9c5d7;
+      border-radius: 8px;
+      outline: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .toolbar input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #315eea20;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(.94); }
+
+    button.secondary {
+      color: #24324c;
+      background: #e9edf5;
+    }
+
+    .status {
+      min-height: 27px;
+      margin: 10px 0 13px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .status.good {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .status.bad { color: var(--red); }
+
+    .match {
+      outline: 3px solid #ffb020 !important;
+      outline-offset: 3px;
+      background-color: #fff5d8 !important;
+    }
+
+    .codebox {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #f8f9fc;
+    }
+
+    .codebox p {
+      margin: 0 0 6px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .codebox code {
+      display: block;
+      overflow-wrap: anywhere;
+      padding: 0;
+      background: transparent;
+      color: #253b70;
+    }
+
+    .demo-card {
+      margin-top: 16px;
+      padding: 17px;
+      box-shadow: none;
+    }
+
+    .demo-card > h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfcff;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #dce6ff;
+      color: #2445a6;
+      font-weight: 800;
+    }
+
+    .profile-name {
+      display: block;
+      font-weight: 750;
+    }
+
+    .profile-role {
+      display: block;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .pill {
+      border-radius: 99px;
+      padding: 4px 9px;
+      background: #e7f7ef;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .actions button { font-size: .86rem; }
+
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .list li:last-child { border-bottom: 0; }
+
+    .tag {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="email"], select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #c8d1df;
+      border-radius: 7px;
+      background: white;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .exercise-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .exercise {
+      padding: 13px 14px;
+      box-shadow: none;
+    }
+
+    .exercise summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .exercise p {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .answer {
+      border-left: 3px solid #96aaf8;
+      padding-left: 10px;
+    }
+
+    .tips {
+      margin: 17px 0 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      font-size: .9rem;
+    }
+
+    .tips ul {
+      margin: 7px 0 0;
+      padding-left: 19px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+      margin: 22px 0;
+    }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      header { padding: 30px 20px; }
+
+      main {
+        width: min(100% - 24px, 1180px);
+        margin-top: 14px;
+      }
+
+      .panel { padding: 15px; }
+      .toolbar { flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Hands-on browser exercise</div>
+    <h1>CSS Selector Practice Lab</h1>
+    <p>
+      Try selectors against the sample page, see every matching element, and work through
+      the challenges. Start with a full, absolute-style chain, then shorten it using
+      stable IDs, classes, and attributes.
+    </p>
+  </header>
+
+  <main>
+    <section class="intro" aria-label="How to use the lab">
+      <strong>How it works:</strong> enter a CSS selector and press <kbd>Enter</kbd> or click
+      <em>Find matches</em>. Matching elements get a gold outline. The lab uses browser
+      <code>querySelectorAll()</code>, the same selector syntax supported by browser automation tools.
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="playground-title">
+        <h2 id="playground-title">Selector playground</h2>
+        <p class="subtle">
+          Try <code>html &gt; body &gt; main &gt; div.layout &gt; section.panel</code>,
+          <code>#account-card .profile-name</code>, or
+          <code>[data-testid="save-profile"]</code>.
+        </p>
+
+        <div class="toolbar">
+          <input
+            id="selector-input"
+            type="text"
+            aria-label="CSS selector"
+            placeholder="Type a CSS selector…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button id="find-button" type="button">Find matches</button>
+          <button id="clear-button" class="secondary" type="button">Clear</button>
+        </div>
+
+        <div id="selector-status" class="status" role="status" aria-live="polite">
+          Ready. Try a selector from the examples or challenges.
+        </div>
+
+        <div class="codebox">
+          <p>Absolute-style selector for the first product row</p>
+          <code>html &gt; body &gt; main &gt; div.layout &gt; section#sample-page &gt; div.demo-card#product-card &gt; ul#product-list &gt; li.product-row:nth-child(1)</code>
+        </div>
+
+        <section id="sample-page" class="demo-card" aria-labelledby="sample-title">
+          <h3 id="sample-title">Sample page under test</h3>
+
+          <div class="demo-card" id="account-card" data-section="account">
+            <h3>Account profile</h3>
+            <div class="profile" data-user="maya">
+              <div class="avatar" aria-hidden="true">MC</div>
+              <div class="identity">
+                <span class="profile-name" data-testid="profile-name">Maya Chen</span>
+                <span class="profile-role">Frontend learner</span>
+              </div>
+              <span class="pill" data-state="active">Active</span>
+            </div>
+
+            <div class="actions">
+              <button class="action-button primary-action" type="button" data-testid="save-profile">
+                Save profile
+              </button>
+              <button class="action-button" type="button" data-action="edit-profile">
+                Edit profile
+              </button>
+              <button class="action-button" type="button" disabled>
+                Disabled action
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card" id="product-card" data-section="products">
+            <h3>Product list</h3>
+            <ul id="product-list" class="list">
+              <li class="product-row featured" data-sku="BK-101">
+                <span>Notebook</span><span class="tag">Featured</span>
+              </li>
+              <li class="product-row" data-sku="PN-204">
+                <span>Blue pen</span><span class="tag">In stock</span>
+              </li>
+              <li class="product-row" data-sku="BG-311">
+                <span>Canvas bag</span><span class="tag">Low stock</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="demo-card" id="contact-card" data-section="contact">
+            <h3>Contact form</h3>
+            <form id="contact-form" action="#" onsubmit="return false">
+              <div class="form-grid">
+                <div>
+                  <label for="contact-name">Name</label>
+                  <input id="contact-name" name="name" type="text" placeholder="Your name">
+                </div>
+                <div>
+                  <label for="contact-email">Email</label>
+                  <input id="contact-email" name="email" type="email" placeholder="you@example.com">
+                </div>
+                <div class="full">
+                  <label for="contact-topic">Topic</label>
+                  <select id="contact-topic" name="topic">
+                    <option value="">Choose a topic</option>
+                    <option value="support">Support</option>
+                    <option value="feedback">Feedback</option>
+                  </select>
+                </div>
+                <div class="full">
+                  <button type="submit" class="action-button" data-testid="send-message">
+                    Send message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </section>
+
+      <aside class="panel" aria-labelledby="challenges-title">
+        <h2 id="challenges-title">Selector challenges</h2>
+        <p class="subtle">
+          Open a challenge when you want a hint or one possible answer. Then paste the selector
+          into the playground.
+        </p>
+
+        <div class="exercise-list">
+          <details class="exercise">
+            <summary>1. Find the Save profile button</summary>
+            <p>Use its test ID attribute. This is usually more stable than a long path.</p>
+            <div class="answer"><code>button[data-testid="save-profile"]</code></div>
+          </details>
+
+          <details class="exercise">
+            <summary>2. Find Maya’s displayed name</summary>
+            <p>Combine the account card ID with the name’s test ID.</p>
+            <div class="answer"><code>#account-card [data-testid="profile-name"]</code></div>
+          </details>
+
+          <details class="exercise">
+            <summary>3. Find the second product</summary>
+            <p>Try a structural pseudo-class. There are three rows in the list.</p>
+            <div class="answer"><code>#product-list &gt; li:nth-child(2)</code></div>
+          </details>
+
+          <details class="exercise">
+            <summary>4. Find the featured product row</summary>
+            <p>Use its class, or select the row by its SKU attribute.</p>
+            <div class="answer">
+              <code>li.product-row.featured</code> or
+              <code>li[data-sku="BK-101"]</code>
+            </div>
+          </details>
+
+          <details class="exercise">
+            <summary>5. Find the email field</summary>
+            <p>Choose a selector based on its type or its name attribute.</p>
+            <div class="answer">
+              <code>input[type="email"]</code> or
+              <code>#contact-form [name="email"]</code>
+            </div>
+          </details>
+
+          <details class="exercise">
+            <summary>6. Write an absolute-style selector for Edit profile</summary>
+            <p>
+              Build a chain from the sample page through the account card and actions container.
+              The button is the second action button.
+            </p>
+            <div class="answer">
+              <code>main &gt; div.layout &gt; section#sample-page &gt; div#account-card &gt; div.actions &gt; button:nth-child(2)</code>
+            </div>
+          </details>
+
+          <details class="exercise">
+            <summary>7. Find the disabled button</summary>
+            <p>Use the HTML disabled attribute.</p>
+            <div class="answer"><code>button:disabled</code></div>
+          </details>
+        </div>
+
+        <div class="tips">
+          <strong>Practice tips</strong>
+          <ul>
+            <li>Absolute-style chains use <code>&gt;</code> for direct parent-to-child steps.</li>
+            <li>Prefer a unique ID, a meaningful class, or a stable <code>data-testid</code> when available.</li>
+            <li>Use <code>:nth-child()</code>, <code>:first-child</code>, and attribute selectors to target structure and state.</li>
+            <li>A CSS selector can match multiple elements. Check the match count before automating a click.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <p class="footer">Self-contained practice page · no libraries or network connection required</p>
+  </main>
+
+  <script>
+    (() => {
+      const input = document.getElementById("selector-input");
+      const status = document.getElementById("selector-status");
+      const scope = document.getElementById("sample-page");
+      let highlighted = [];
+
+      function clearHighlights() {
+        highlighted.forEach((element) => element.classList.remove("match"));
+        highlighted = [];
+      }
+
+      function findMatches() {
+        clearHighlights();
+        const selector = input.value.trim();
+
+        if (!selector) {
+          status.textContent = "Enter a CSS selector to search the sample page.";
+          status.className = "status";
+          return;
+        }
+
+        try {
+          highlighted = Array.from(document.querySelectorAll(selector))
+            .filter((element) => element === scope || scope.contains(element));
+
+          highlighted.forEach((element) => element.classList.add("match"));
+
+          status.textContent = highlighted.length
+            ? `Found ${highlighted.length} matching element${highlighted.length === 1 ? "" : "s"} in the sample page.`
+            : "No matches found in the sample page.";
+
+          status.className = highlighted.length ? "status good" : "status";
+
+          if (highlighted.length) {
+            highlighted[0].scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        } catch (error) {
+          status.textContent = "That selector is not valid CSS. Check brackets, quotes, and commas.";
+          status.className = "status bad";
+        }
+      }
+
+      document.getElementById("find-button").addEventListener("click", findMatches);
+
+      document.getElementById("clear-button").addEventListener("click", () => {
+        clearHighlights();
+        input.value = "";
+        status.textContent = "Highlights cleared. Ready for another selector.";
+        status.className = "status";
+        input.focus();
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") findMatches();
+        if (event.key === "Escape") {
+          document.getElementById("clear-button").click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
